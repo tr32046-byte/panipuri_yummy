@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="E-Portfolio ครูผู้สอนด้านเทคโนโลยีและการเขียนโปรแกรม">
+  <meta name="theme-color" content="#eaf7ee">
+  <title>E-Portfolio | ครูเทคโนโลยีและการเขียนโปรแกรม</title>
+
+  <!-- Google Font: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #39865b;
+      --green-dark: #246541;
+      --green-soft: #eaf7ee;
+      --green-pale: #f5fbf6;
+      --mint: #ccebd5;
+      --text: #24352b;
+      --muted: #68786e;
+      --white: #ffffff;
+      --border: #e2eee5;
+      --shadow: 0 12px 35px rgba(38, 91, 58, .09);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      font-family: "Prompt", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226,238,229,.9);
+    }
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; color: var(--green-dark); }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 14px; background: var(--green-soft); color: var(--green);
+      font-size: 22px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { color: var(--muted); font-size: 14px; transition: .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green-dark); }
+    .nav-links .github-nav { color: white; background: var(--green); padding: 9px 17px; border-radius: 999px; }
+    .nav-links .github-nav:hover { color: white; background: var(--green-dark); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--border); background: white;
+      width: 43px; height: 43px; border-radius: 13px; color: var(--green-dark);
+      cursor: pointer; font-size: 22px;
+    }
+
+    /* Shared sections */
+    section { padding: 88px 0; }
+    .section-heading { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .eyebrow {
+      display: inline-block; color: var(--green); background: var(--green-soft);
+      padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      letter-spacing: .3px; margin-bottom: 12px;
+    }
+    h2 { margin: 0 0 10px; font-size: clamp(27px, 4vw, 36px); line-height: 1.35; }
+    .section-heading p { color: var(--muted); margin: 0; font-size: 15px; }
+
+    /* Hero */
+    .hero {
+      padding: 78px 0 85px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(204,235,213,.65), transparent 26%),
+        radial-gradient(circle at 5% 90%, rgba(234,247,238,.95), transparent 28%),
+        linear-gradient(135deg, #f8fcf9 0%, #edf8f0 100%);
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 55px; }
+    .hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.25; margin: 10px 0 18px; letter-spacing: -.7px; }
+    .hero h1 span { color: var(--green); }
+    .hero-copy { color: var(--muted); max-width: 620px; margin: 0 0 27px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 12px 21px; border-radius: 999px; border: 1px solid transparent;
+      font-size: 14px; font-weight: 500; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); color: white; box-shadow: 0 8px 18px rgba(57,134,91,.2); }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-outline { border-color: #b9d9c2; color: var(--green-dark); background: rgba(255,255,255,.7); }
+    .hero-visual { display: flex; justify-content: center; }
+    .profile-illustration {
+      width: min(330px, 100%); aspect-ratio: 1; border-radius: 38% 62% 58% 42% / 44% 42% 58% 56%;
+      background: linear-gradient(145deg, #d9f0df, #a8d8b7);
+      display: grid; place-items: center; position: relative;
+      box-shadow: 22px 25px 0 rgba(57,134,91,.08);
+    }
+    .profile-illustration .laptop {
+      width: 185px; height: 132px; border: 9px solid #fff; border-bottom-width: 17px;
+      border-radius: 14px; background: #367d55; display: grid; place-items: center;
+      color: white; font-size: 58px; box-shadow: 0 15px 28px rgba(30,82,49,.17);
+      transform: rotate(-5deg);
+    }
+    .floating-tag {
+      position: absolute; background: white; color: var(--green-dark);
+      padding: 9px 14px; border-radius: 13px; box-shadow: var(--shadow);
+      font-size: 12px; font-weight: 600;
+    }
+    .tag-one { top: 13%; right: -7%; }
+    .tag-two { bottom: 12%; left: -9%; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px; align-items: start; }
+    .about-panel {
+      background: var(--green-pale); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 30px;
+    }
+    .about-icon {
+      width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center;
+      color: var(--green); background: white; font-size: 27px; margin-bottom: 17px;
+    }
+    .about-panel h3 { margin: 0 0 8px; font-size: 20px; }
+    .about-panel p { margin: 0; color: var(--muted); font-size: 14px; }
+    .about-content h3 { margin: 0 0 12px; font-size: 23px; }
+    .about-content > p { color: var(--muted); margin: 0 0 23px; font-size: 15px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill-list span {
+      padding: 7px 13px; border-radius: 999px; background: var(--green-soft);
+      color: var(--green-dark); font-size: 12px; font-weight: 500;
+    }
+
+    /* Portfolio cards */
+    .portfolio { background: var(--green-pale); }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .project-card {
+      background: white; border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: 0 5px 20px rgba(38,91,58,.04);
+      transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .project-cover {
+      min-height: 155px; display: grid; place-items: center; font-size: 48px;
+      background: linear-gradient(135deg, #e5f5e9, #c8e9d1); color: var(--green);
+    }
+    .project-card:nth-child(2) .project-cover { background: linear-gradient(135deg, #e9f4ed, #d3e9dc); }
+    .project-card:nth-child(3) .project-cover { background: linear-gradient(135deg, #e2f2e7, #bfe2ca); }
+    .project-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .project-body h3 { margin: 0 0 8px; font-size: 18px; }
+    .project-body p { color: var(--muted); font-size: 13px; margin: 0 0 18px; flex: 1; }
+    .project-link { color: var(--green); font-size: 13px; font-weight: 600; }
+    .project-link:hover { color: var(--green-dark); }
+
+    /* Activities */
+    .activity-list { max-width: 800px; margin: 0 auto; display: grid; gap: 17px; }
+    .activity-item {
+      display: grid; grid-template-columns: 62px 1fr; gap: 18px; align-items: start;
+      padding: 22px; border: 1px solid var(--border); border-radius: 18px;
+      background: white; box-shadow: 0 5px 18px rgba(38,91,58,.035);
+    }
+    .activity-icon { width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center; background: var(--green-soft); font-size: 25px; }
+    .activity-item h3 { margin: 0 0 4px; font-size: 17px; }
+    .activity-item p { margin: 0; color: var(--muted); font-size: 13px; }
+    .activity-date { color: var(--green); font-size: 11px; font-weight: 600; margin-bottom: 4px; display: block; }
+
+    /* Footer */
+    footer { background: #1f5135; color: #eaf7ee; padding: 48px 0 22px; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 30px; align-items: flex-start; }
+    footer h2 { font-size: 23px; margin-bottom: 8px; }
+    footer p { color: #c7dfce; font-size: 13px; margin: 0; }
+    .contact-links { display: grid; gap: 9px; font-size: 13px; }
+    .contact-links a { color: #eaf7ee; opacity: .92; }
+    .contact-links a:hover { text-decoration: underline; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.17); margin-top: 32px; padding-top: 17px; text-align: center; color: #c7dfce; font-size: 11px; }
+
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr .7fr; gap: 25px; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 25px; }
+      .nav-links { gap: 16px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 32px, 520px); }
+      .nav-inner { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        padding: 17px 22px 22px; background: white; border-bottom: 1px solid var(--border);
+        box-shadow: 0 14px 20px rgba(30,70,42,.07); flex-direction: column; align-items: stretch; gap: 4px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 9px 5px; }
+      .nav-links .github-nav { text-align: center; margin-top: 7px; }
+      section { padding: 65px 0; }
+      .hero { padding: 55px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { grid-row: 1; }
+      .profile-illustration { width: 220px; }
+      .profile-illustration .laptop { width: 140px; height: 100px; font-size: 42px; border-width: 7px; border-bottom-width: 13px; }
+      .tag-one { right: -8%; } .tag-two { left: -8%; }
+      .about-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .project-cover { min-height: 135px; }
+      .footer-grid { flex-direction: column; }
+      .activity-item { grid-template-columns: 48px 1fr; gap: 13px; padding: 17px; }
+      .activity-icon { width: 47px; height: 47px; font-size: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="กลับไปหน้าแรก">
+        <span class="brand-mark">⌘</span>
+        <span>ครู<span style="color:#39865b">เทคโนโลยี</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="เมนูหลัก">
+        <a href="#home" class="active">หน้าแรก</a>
+        <a href="#about">แนะนำตัว</a>
+        <a href="#portfolio">ผลงาน</a>
+        <a href="#activities">กิจกรรม</a>
+        <a class="github-nav" href="https://github.com/" target="_blank" rel="noopener noreferrer">ดู GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. หน้าแรก -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">E-PORTFOLIO · TECHNOLOGY EDUCATOR</span>
+          <h1>เรียนรู้เทคโนโลยี<br>สร้างสรรค์ <span>อนาคต</span></h1>
+          <p class="hero-copy">
+            สวัสดีครับ/ค่ะ ยินดีต้อนรับสู่แฟ้มสะสมผลงานออนไลน์
+            รวบรวมประสบการณ์การสอน ผลงานด้านเทคโนโลยี และกิจกรรมการเรียนรู้
+            เพื่อพัฒนาทักษะดิจิทัลและการเขียนโปรแกรมของผู้เรียน
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#portfolio">ชมผลงานของฉัน ↗</a>
+            <a class="btn btn-outline" href="#about">รู้จักฉันเพิ่มเติม</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="ภาพประกอบการเขียนโปรแกรม">
+          <div class="profile-illustration">
+            <div class="laptop">&lt;/&gt;</div>
+            <span class="floating-tag tag-one">💡 Creative Learning</span>
+            <span class="floating-tag tag-two">💻 Coding & Tech</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. แนะนำตัว -->
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">ABOUT ME</span>
+          <h2>แนะนำตัว</h2>
+          <p>ทำความรู้จักกับผู้สอน แนวคิด และทักษะด้านเทคโนโลยี</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-panel">
+            <div class="about-icon">👩‍🏫</div>
+            <h3>ครูผู้สอนด้านเทคโนโลยี</h3>
+            <p>
+              ชื่อ-นามสกุล: [ระบุชื่อผู้สอน]<br>
+              ตำแหน่ง: ครูผู้สอน<br>
+              สถานศึกษา: [ชื่อสถานศึกษา]<br>
+              วิชาที่สอน: เทคโนโลยีและการเขียนโปรแกรม
+            </p>
+          </div>
+          <div class="about-content">
+            <h3>แนวคิดในการจัดการเรียนรู้</h3>
+            <p>
+              มุ่งเน้นให้ผู้เรียนได้ลงมือปฏิบัติจริง คิดวิเคราะห์ แก้ปัญหาอย่างเป็นระบบ
+              และใช้เทคโนโลยีอย่างสร้างสรรค์และรับผิดชอบ
+              โดยออกแบบกิจกรรมให้เชื่อมโยงกับชีวิตประจำวันและโลกการทำงาน
+            </p>
+            <h3 style="font-size:17px; margin-bottom:12px;">ทักษะและเครื่องมือ</h3>
+            <div class="skill-list">
+              <span>HTML & CSS</span><span>JavaScript</span><span>Python</span>
+              <span>Scratch</span><span>Git & GitHub</span><span>Digital Literacy</span>
+              <span>Active Learning</span><span>สื่อการสอนดิจิทัล</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ผลงาน -->
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">MY PORTFOLIO</span>
+          <h2>ผลงาน</h2>
+          <p>ตัวอย่างผลงานและสื่อการเรียนรู้ด้านเทคโนโลยีและการเขียนโปรแกรม</p>
+        </div>
+        <div class="cards-grid">
+          <article class="project-card">
+            <div class="project-cover">🌐</div>
+            <div class="project-body">
+              <h3>เว็บไซต์แนะนำสถานศึกษา</h3>
+              <p>ตัวอย่างเว็บไซต์ที่พัฒนาด้วย HTML และ CSS เพื่อฝึกการออกแบบหน้าเว็บ การจัดวางเนื้อหา และการใช้งานบนอุปกรณ์หลายขนาด</p>
+              <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">ดูรายละเอียดบน GitHub ↗</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover">🐍</div>
+            <div class="project-body">
+              <h3>แบบฝึกเขียนโปรแกรม Python</h3>
+              <p>ชุดแบบฝึกหัดพื้นฐานเกี่ยวกับตัวแปร เงื่อนไข การวนซ้ำ และการแก้ปัญหาอย่างเป็นขั้นตอน</p>
+              <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">ดูรายละเอียดบน GitHub ↗</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-cover">🎮</div>
+            <div class="project-body">
+              <h3>เกมเพื่อการเรียนรู้</h3>
+              <p>สื่อการเรียนรู้แบบโต้ตอบ ช่วยให้ผู้เรียนทบทวนความรู้และฝึกทักษะการคิดเชิงคำนวณผ่านกิจกรรมที่สนุกสนาน</p>
+              <a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">ดูรายละเอียดบน GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. กิจกรรม -->
+    <section id="activities">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">ACTIVITIES</span>
+          <h2>กิจกรรม</h2>
+          <p>กิจกรรมการเรียนรู้ การอบรม และการพัฒนาวิชาชีพ</p>
+        </div>
+        <div class="activity-list">
+          <article class="activity-item">
+            <div class="activity-icon">🧑‍💻</div>
+            <div>
+              <span class="activity-date">[เดือน / ปี]</span>
+              <h3>กิจกรรมอบรมการเขียนโปรแกรม</h3>
+              <p>เข้าร่วมกิจกรรมพัฒนาทักษะการเขียนโปรแกรมและการประยุกต์ใช้เทคโนโลยีในการจัดการเรียนรู้</p>
+            </div>
+          </article>
+          <article class="activity-item">
+            <div class="activity-icon">🤖</div>
+            <div>
+              <span class="activity-date">[เดือน / ปี]</span>
+              <h3>กิจกรรมสะเต็มศึกษาและหุ่นยนต์</h3>
+              <p>ส่งเสริมการเรียนรู้ผ่านการออกแบบ สร้างชิ้นงาน ทดลอง และแก้ไขปัญหาร่วมกัน</p>
+            </div>
+          </article>
+          <article class="activity-item">
+            <div class="activity-icon">🏆</div>
+            <div>
+              <span class="activity-date">[เดือน / ปี]</span>
+              <h3>กิจกรรมจัดแสดงผลงานนักเรียน</h3>
+              <p>เปิดโอกาสให้ผู้เรียนนำเสนอผลงานและแลกเปลี่ยนแนวคิดด้านเทคโนโลยีกับผู้อื่น</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ส่วนท้ายและข้อมูลติดต่อสาธารณะ -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>ติดต่อ / Contact</h2>
+          <p>ยินดีแลกเปลี่ยนความรู้และร่วมพัฒนาการเรียนรู้ด้านเทคโนโลยี</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:teacher@example.com">✉ อีเมล: teacher@example.com</a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">⌘ GitHub: github.com/your-username</a>
+          <span>🏫 สถานศึกษา: [ชื่อสถานศึกษา]</span>
+        </div>
+      </div>
+      <div class="copyright">
+        © <span id="year"></span> E-Portfolio | จัดทำเพื่อเผยแพร่ผลงานทางวิชาชีพ
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // เมนูสำหรับหน้าจอมือถือ
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // ปิดเมนูหลังจากเลือกหัวข้อ
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // แสดงปีปัจจุบันอัตโนมัติ
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // เน้นเมนูตามส่วนที่กำลังแสดง
+    const sections = document.querySelectorAll("main section[id]");
+    const navItems = navLinks.querySelectorAll('a[href^="#"]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navItems.forEach((item) => item.classList.toggle(
+            "active", item.getAttribute("href") === "#" + entry.target.id
+          ));
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
